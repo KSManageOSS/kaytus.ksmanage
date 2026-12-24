@@ -66,11 +66,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -99,6 +99,8 @@ class EventLog(object):
 
     def run_command(self):
         self.module.params['subcommand'] = 'geteventlog'
+        if self.module.check_mode:
+            self.module.params['event_file'] = None
         self.results = get_connection(self.module)
 
     def show_result(self):

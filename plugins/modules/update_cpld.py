@@ -68,11 +68,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -100,9 +100,16 @@ class CPLD(object):
             argument_spec=self.spec, supports_check_mode=False)
 
     def run_command(self):
+        if not self.module.params['list']:
+            missing = [k for k in ('id', 'file_url')
+                       if self.module.params.get(k) is None]
+            if missing:
+                self.module.fail_json(
+                    msg='Missing required arguments when list=False: {0}'.format(
+                        ', '.join(missing)))
         self.module.params['subcommand'] = 'updatecpld'
         self.results = get_connection(self.module)
-        if self.results['State'] == 'Success':
+        if self.results['State'] == 'Success' and not self.module.params['list']:
             self.results['changed'] = True
 
     def show_result(self):

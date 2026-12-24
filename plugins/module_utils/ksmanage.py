@@ -29,8 +29,8 @@ ksmanage_argument_spec = {
 }
 ksmanage_top_spec = {
     'host': dict(type='str'),
-    'username': dict(type='str'),
-    'password': dict(type='str', no_log=True),
+    'username': dict(type='str', fallback=(env_fallback, ['ANSIBLE_NET_USERNAME'])),
+    'password': dict(type='str', fallback=(env_fallback, ['ANSIBLE_NET_PASSWORD']), no_log=True),
 }
 ksmanage_argument_spec.update(ksmanage_top_spec)
 
@@ -56,5 +56,16 @@ def get_connection(module):
     dict_param = module.params
     if not ksmanage_temp:
         module.fail_json(msg='ksManage must be installed to use this module.' + ksmanage_msg)
-    result = ksmanage.main(dict_param)
+    try:
+        result = ksmanage.main(dict_param)
+    except Exception as e:
+        module.fail_json(msg='ksManage execution failed: {0}'.format(e))
+    if not isinstance(result, dict) or 'State' not in result:
+        module.fail_json(msg='Unexpected response from ksManage SDK: {0}'.format(result))
+    if result['State'] == 'Failure':
+        messages = result.get('Message')
+        if isinstance(messages, (list, tuple)):
+            messages = '; '.join(str(m) for m in messages)
+        result['msg'] = 'ksManage request failed: {0}'.format(messages)
+        module.fail_json(**result)
     return result

@@ -93,11 +93,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -122,7 +122,10 @@ class Network(object):
         """Init module object"""
 
         self.module = AnsibleModule(
-            argument_spec=self.spec, supports_check_mode=False)
+            argument_spec=self.spec,
+            required_if=[('ipv4_dhcp_enable', 'static',
+                          ('ipv4_address', 'ipv4_subnet', 'ipv4_gateway'))],
+            supports_check_mode=False)
 
     def run_command(self):
         self.module.params['subcommand'] = 'setipv4'

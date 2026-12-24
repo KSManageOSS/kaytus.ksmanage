@@ -1,0 +1,13 @@
+security_fixes:
+  - edit_ad and edit_ldap - mark the ``code`` parameter (administrator/bind password) as ``no_log`` so credentials are not exposed in Ansible logs.
+
+bugfixes:
+  - module_utils/ksmanage.py - report SDK ``State=Failure``, missing ``State`` keys and SDK exceptions via ``fail_json`` instead of silently treating failures as success; add ``ANSIBLE_NET_USERNAME`` and ``ANSIBLE_NET_PASSWORD`` environment fallback for the top-level ``username`` and ``password`` options to match the documentation.
+  - update_cpld - do not set ``changed=true`` for query operations (``list=true``), and validate that ``id`` and ``file_url`` are supplied when ``list=false``.
+  - edit_ipv4 - enforce ``ipv4_address``, ``ipv4_subnet`` and ``ipv4_gateway`` when ``ipv4_dhcp_enable=static``.
+  - system_log_info, audit_log_info and event_log_info - clear the file output parameter in check mode to avoid writing files to the control node.
+  - All modules - fix RETURN documentation keys ``state`` and ``message`` to ``State`` and ``Message`` to match the values actually returned by the SDK.
+  - Fix incorrect examples in ``user`` (``priv`` comma spacing and permission casing), ``upload_ssl`` (swapped certificate/private key paths and ``/opy`` typo) and ``edit_fan`` (``fans_peed`` typo).
+  - CI - set ``working-directory`` for ``ansible-test sanity`` so sanity tests run from the collection directory.
+  - Fix collection metadata - set ``GPL-3.0-or-later`` in ``galaxy.yml`` to match LICENSE and relax ``requirements.txt`` to ``ksmanage>=1.0.0``.
+  - Align with ksmanage SDK fixes: correct the CPLD list ``data`` key, IPv4 gateway validation, ``priv=None`` handling, route option tuple return, exception details, removal of hardcoded ``admin/admin`` login fallback, and packaging of BIOS XML data files.
