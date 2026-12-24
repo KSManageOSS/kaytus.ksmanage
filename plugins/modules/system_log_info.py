@@ -73,11 +73,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -106,6 +106,8 @@ class SystemLog(object):
 
     def run_command(self):
         self.module.params['subcommand'] = 'getsystemlog'
+        if self.module.check_mode:
+            self.module.params['system_file'] = None
         self.results = get_connection(self.module)
 
     def show_result(self):

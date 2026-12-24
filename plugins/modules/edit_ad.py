@@ -95,11 +95,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -147,7 +147,7 @@ def main():
         enable=dict(type='str', required=False, choices=['enable', 'disable']),
         ssl_enable=dict(type='str', required=False, choices=['enable', 'disable']),
         name=dict(type='str', required=False),
-        code=dict(type='str', required=False),
+        code=dict(type='str', required=False, no_log=True),
         timeout=dict(type='int', required=False),
         domain=dict(type='str', required=False),
         addr1=dict(type='str', required=False),

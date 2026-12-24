@@ -22,7 +22,7 @@ notes:
 options:
     mode:
         description:
-            - Control mode, Manual or Automatic , Manual must be used with fans_peed.
+            - Control mode, Manual or Automatic , Manual must be used with I(fan_speed).
         choices: ['Automatic', 'Manual']
         type: str
     id:
@@ -64,11 +64,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str

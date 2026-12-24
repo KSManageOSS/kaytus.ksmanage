@@ -49,18 +49,18 @@ EXAMPLES = '''
 
   - name: "Upload SSL"
     kaytus.ksmanage.upload_ssl:
-      certificate: "/opy/rsa_private_key.pem"
-      private: "/opy/rsa_public_key.pem"
+      certificate: "/opt/rsa_public_key.pem"
+      private: "/opt/rsa_private_key.pem"
       provider: "{{ ksmanage }}"
 
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str

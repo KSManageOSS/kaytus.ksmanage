@@ -51,7 +51,7 @@ options:
         type: str
     priv:
         description:
-            - Other user permissions, select one or more from None/KVM/VMM/SOL.
+            - Other user permissions, select one or more from C(none)/C(kvm)/C(vmm)/C(sol).
         choices: ['kvm', 'vmm', 'sol', 'none']
         type: list
         elements: str
@@ -83,7 +83,7 @@ EXAMPLES = '''
       uname: "wbs"
       upass: "admin"
       role_id: "Administrator"
-      priv: "kvm, sol"
+      priv: "kvm,sol"
       email: "wbs@KSManageOSS.com"
       provider: "{{ ksmanage }}"
 
@@ -93,16 +93,16 @@ EXAMPLES = '''
       uname: "wbs"
       upass: "12345678"
       role_id: "user"
-      priv: "kvm, sol"
+      priv: "kvm,sol"
       provider: "{{ ksmanage }}"
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str

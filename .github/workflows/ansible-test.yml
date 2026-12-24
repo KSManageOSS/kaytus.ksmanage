@@ -13,39 +13,52 @@ jobs:
     strategy:
       matrix:
         ansible:    
-        - stable-2.18
         - stable-2.19
         - stable-2.20
         - stable-2.21
+        - stable-2.22
         - devel
         python-version:
         - '3.11'
         - '3.12'
         - '3.13'
         - '3.14'
+        - '3.15'
         exclude:
-          - ansible: stable-2.18
-            python-version: '3.14'
           - ansible: stable-2.19
             python-version: '3.14'
+          - ansible: stable-2.19
+            python-version: '3.15'
           - ansible: stable-2.20
             python-version: '3.11'
+          - ansible: stable-2.20
+            python-version: '3.15'
           - ansible: stable-2.21
             python-version: '3.11'
+          - ansible: stable-2.21
+            python-version: '3.15'
+          - ansible: stable-2.22
+            python-version: '3.11'
+          - ansible: stable-2.22
+            python-version: '3.12'
+          - ansible: stable-2.22
+            python-version: '3.15'
           - ansible: devel
             python-version: '3.11'
           - ansible: devel
             python-version: '3.12'
+          - ansible: devel
+            python-version: '3.15'
     runs-on: ubuntu-latest
     steps:
 
       - name: Check out code
-        uses: actions/checkout@v1
+        uses: actions/checkout@v4
         with:
           path: ansible_collections/kaytus/ksmanage
 
       - name: Set up Python (${{ matrix.python-version }})
-        uses: actions/setup-python@v1
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -53,4 +66,5 @@ jobs:
         run: pip install https://github.com/ansible/ansible/archive/${{ matrix.ansible }}.tar.gz --disable-pip-version-check
 
       - name: Run sanity tests
+        working-directory: ansible_collections/kaytus/ksmanage
         run: ansible-test sanity --docker -v --color

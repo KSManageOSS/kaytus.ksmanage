@@ -122,11 +122,11 @@ EXAMPLES = '''
 '''
 
 RETURN = '''
-message:
+Message:
     description: Messages returned after module execution.
     returned: always
     type: str
-state:
+State:
     description: Status after module execution.
     returned: always
     type: str
@@ -176,7 +176,7 @@ def main():
         address=dict(type='str', required=False),
         server_port=dict(type='int', required=False),
         dn=dict(type='str', required=False),
-        code=dict(type='str', required=False),
+        code=dict(type='str', required=False, no_log=True),
         base=dict(type='str', required=False),
         attr=dict(type='str', required=False, choices=['cn', 'uid']),
         cn=dict(type='str', required=False, choices=['ip', 'fqdn']),
