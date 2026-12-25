@@ -5,6 +5,35 @@ kaytus.ksmanage Release Notes
 .. contents:: Topics
 
 
+v5.0.0
+======
+
+Minor Changes
+-------------
+
+- Edit ansible 21 version tests to our CI test scripts.  (https://github.com/KSManageOSS/kaytus.ksmanage/pull/42).
+- Edit ansible devel version tests to our CI test scripts.  (https://github.com/KSManageOSS/kaytus.ksmanage/pull/41).
+
+Security Fixes
+--------------
+
+- edit_ad and edit_ldap - mark the ``code`` parameter (administrator/bind password) as ``no_log`` so credentials are not exposed in Ansible logs.
+
+Bugfixes
+--------
+
+- Align with ksmanage SDK fixes for CPLD list data, IPv4 gateway validation, ``priv=None`` handling and route option return.
+- Align with ksmanage SDK fixes for exception details, removal of hardcoded login fallback and BIOS XML packaging.
+- All modules - fix RETURN documentation keys ``state`` and ``message`` to ``State`` and ``Message`` to match the SDK return values.
+- CI - set ``working-directory`` for ``ansible-test sanity`` so sanity tests run from the collection directory.
+- Fix incorrect examples in ``user`` (``priv`` spacing and casing), ``upload_ssl`` (swapped paths and ``/opy`` typo) and ``edit_fan`` (``fans_peed`` typo).
+- Fix metadata - use ``GPL-3.0-or-later`` in ``galaxy.yml`` and relax ``requirements.txt`` to ``ksmanage>=1.0.0``.
+- edit_ipv4 - enforce ``ipv4_address``, ``ipv4_subnet`` and ``ipv4_gateway`` when ``ipv4_dhcp_enable=static``.
+- module_utils/ksmanage.py - add ``ANSIBLE_NET_USERNAME`` and ``ANSIBLE_NET_PASSWORD`` fallback for top-level ``username``/``password``.
+- module_utils/ksmanage.py - report SDK ``State=Failure``, missing ``State`` and SDK exceptions via ``fail_json`` instead of silently succeeding.
+- system_log_info, audit_log_info and event_log_info - clear the file output parameter in check mode to avoid writing files.
+- update_cpld - do not set ``changed=true`` for query operations (``list=true``), and require ``id`` and ``file_url`` when ``list=false``.
+
 v4.0.0
 ======
 
